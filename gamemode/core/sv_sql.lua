@@ -1,6 +1,8 @@
 -- Uses https://github.com/FredyH/MySQLOO/releases
 
 function GM:DatabaseConnected()
+    mysql:RawQuery("SET SESSION sql_mode = ''")
+    
     local sqlQuery = mysql:Create("impulse_players") -- if not table exist, make it.
         sqlQuery:Create("id", "int unsigned NOT NULL AUTO_INCREMENT") -- index
         sqlQuery:Create("rpname", "varchar(70) NOT NULL") -- rpname
